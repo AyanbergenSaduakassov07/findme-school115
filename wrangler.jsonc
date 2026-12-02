@@ -1,0 +1,83 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "findme-dev",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-08-22",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  // Wrangler ignores tsconfig paths: add every new shared/*.ts module here.
+  "alias": { "@shared/constants": "./shared/constants.ts", "@shared/labels": "./shared/labels.ts", "@shared/matching": "./shared/matching.ts", "@shared/normalize": "./shared/normalize.ts", "@shared/schemas": "./shared/schemas.ts", "@shared/states": "./shared/states.ts", "@shared/tokens": "./shared/tokens.ts" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "observability": { "enabled": true },
+  // Local development bindings. database_id values are placeholders for local mode only.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "findme-local", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "migrations" },
+    { "binding": "MEDIA_DB", "database_name": "findme-local-media", "database_id": "00000000-0000-0000-0000-000000000002", "migrations_dir": "migrations-media" }
+  ],
+  "vars": {
+    "APP_ENV": "local",
+    "DEMO_MODE": "1",
+    "STORAGE_DRIVER": "d1",
+    "PUBLIC_URL": "http://localhost:5173",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "TURNSTILE_HOSTNAME": "",
+    "AI_PROVIDER": "groq",
+    "GROQ_MODEL": "qwen/qwen3.8-27b",
+    "GROQ_VISION_MODEL": "qwen/qwen3.8-27b",
+    "OPENROUTER_FREE_MODELS": "",
+    "AI_DAILY_LIMIT": "800",
+    "AI_PER_CLIENT_DAILY_LIMIT": "40"
+  },
+  "triggers": { "crons": ["0 21 * * *"] },
+  "env": {
+    "demo": {
+      "name": "findme-demo",
+      "d1_databases": [
+        { "binding": "DB", "database_name": "findme-demo", "database_id": "REPLACE_ON_CREATE", "migrations_dir": "migrations" },
+        { "binding": "MEDIA_DB", "database_name": "findme-demo-media", "database_id": "REPLACE_ON_CREATE", "migrations_dir": "migrations-media" }
+      ],
+      "vars": {
+        "APP_ENV": "demo",
+        "DEMO_MODE": "1",
+        "STORAGE_DRIVER": "d1",
+        "PUBLIC_URL": "",
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "TURNSTILE_HOSTNAME": "",
+        "AI_PROVIDER": "groq",
+        "GROQ_MODEL": "qwen/qwen3.8-27b",
+        "GROQ_VISION_MODEL": "qwen/qwen3.8-27b",
+        "OPENROUTER_FREE_MODELS": "",
+        "AI_DAILY_LIMIT": "800",
+        "AI_PER_CLIENT_DAILY_LIMIT": "40"
+      },
+      "triggers": { "crons": ["0 21 * * *"] }
+    },
+    "production": {
+      "name": "findme",
+      "d1_databases": [
+        { "binding": "DB", "database_name": "findme-prod", "database_id": "27610aae-b76e-4791-a14f-e95b256faba6", "migrations_dir": "migrations" },
+        { "binding": "MEDIA_DB", "database_name": "findme-prod-media", "database_id": "53db81f8-f025-4eeb-aca2-e9e9b8687c28", "migrations_dir": "migrations-media" }
+      ],
+      "vars": {
+        "APP_ENV": "production",
+        "DEMO_MODE": "0",
+        "STORAGE_DRIVER": "d1",
+        "PUBLIC_URL": "https://findme.findme115.workers.dev",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGc7-9PEculpij2O",
+        "TURNSTILE_HOSTNAME": "findme.findme115.workers.dev",
+        "AI_PROVIDER": "openrouter",
+        "GROQ_MODEL": "qwen/qwen3.8-27b",
+        "GROQ_VISION_MODEL": "qwen/qwen3.8-27b",
+        "OPENROUTER_FREE_MODELS": "nvidia/nemotron-3.5-super-vl:free,google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free",
+        "AI_DAILY_LIMIT": "800",
+        "AI_PER_CLIENT_DAILY_LIMIT": "40"
+      },
+      "triggers": { "crons": ["0 21 * * *"] }
+    }
+  }
+}

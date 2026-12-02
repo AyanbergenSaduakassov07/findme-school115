@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+
+/* School 115 — forest green + gold from the school emblem on warm porcelain.
+   Text pairs checked for WCAG AA: primary/white 9.1, muted/background 5.8, gold-ink/white 5.1. */
+@theme {
+  --color-background: #fbfaf7;
+  --color-surface: #f3f2ed;
+  --color-surface-2: #e9e7e0;
+  --color-foreground: #14171a;
+  --color-muted: #5c625d;
+  --color-border: #e6e3db;
+  --color-border-strong: #d3cfc4;
+  --color-navy: #0f2a1c; /* deep forest ink for dark surfaces */
+  --color-primary: #1d5234;
+  --color-primary-hover: #164428;
+  --color-accent: #2d8a57;
+  --color-soft: #e8f0ea;
+  --color-gold: #c9a227; /* decorative only: fails contrast as text on light */
+  --color-gold-ink: #8a6a12;
+  --color-gold-soft: #f6eed5;
+  --color-success: #237a53;
+  --color-success-soft: #e3f3ea;
+  --color-warning: #8f5c0c;
+  --color-warning-soft: #fbf0dc;
+  --color-destructive: #c73b45;
+  --color-destructive-soft: #fbe7e8;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius-control: 999px;
+  --radius-card: 14px;
+  --radius-sheet: 22px;
+  --shadow-card: 0 1px 1px rgb(20 23 26 / 0.04), 0 2px 6px rgb(20 23 26 / 0.04);
+  --shadow-float: 0 1px 2px rgb(20 23 26 / 0.05), 0 12px 32px -8px rgb(20 23 26 / 0.12);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 { letter-spacing: -0.035em; }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-soft);
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgb(251 250 247 / 0.76);
+    backdrop-filter: saturate(1.6) blur(18px);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: var(--color-background); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background: var(--color-background); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .container-page { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* No-photo card: warm tile with a faint diagonal so a grid of placeholders still has texture. */
+.photo-placeholder {
+  background:
+    repeating-linear-gradient(135deg, rgb(29 82 52 / 0.035) 0 1px, transparent 1px 12px),
+    linear-gradient(160deg, var(--color-soft), var(--color-surface));
+}
+
+/* Soft school-green and gold light behind the hero; no image, no blob animation. */
+.hero-atmosphere {
+  background:
+    radial-gradient(60rem 28rem at 85% -10%, rgb(29 82 52 / 0.09), transparent 70%),
+    radial-gradient(40rem 20rem at 5% 0%, rgb(201 162 39 / 0.08), transparent 70%);
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; border-style: solid; }
+}

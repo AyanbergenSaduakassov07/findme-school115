@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.log
+test-results/
+playwright-report/
+.playwright-mcp/
+backups/
+.DS_Store
+src/routeTree.gen.ts

@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+ADMIN_BOOTSTRAP_TOKEN=change-me-long-random
+IP_HASH_SALT=change-me-long-random
+GROQ_API_KEY=
+# Optional OpenRouter fallback (free models only, see OPENROUTER_FREE_MODELS in wrangler.jsonc)
+OPENROUTER_API_KEY=
+# Cloudflare Turnstile test secret (always passes) for local dev
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
